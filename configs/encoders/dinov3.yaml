@@ -1,0 +1,21 @@
+# DINOv3 encoder / classifier settings (experiments/dinov3_cifar10_head.py and
+# experiments/dinov3_representation.py). Weights: timm public mirrors of the gated
+# facebook/dinov3-* LVD-1689M checkpoints (see encoders/dinov3_observer.py).
+seed: 42
+backbones: [convnext_base, vits16]   # convnext_base = reference OralAgent architecture
+image_size: 224                      # CIFAR-10 32x32 -> bilinear upsample, as in the native-32 corpus
+cifar10:
+  root: data/raw
+  validation_size: 5000              # held out from the official TRAIN split for epoch selection
+feature_extraction:
+  batch_size: 128
+  use_amp: true                      # float16 autocast on CUDA for the 60k training/test embeddings
+head_training:                       # reference head: BatchNorm1d(hidden) -> Linear(hidden, 10)
+  epochs: 30
+  batch_size: 512
+  learning_rate: 0.001
+  weight_decay: 0.0001
+paths:
+  embeddings_dir: data/processed/embeddings/cifar10
+  head_dir: data/processed/models
+  results_dir: results/dinov3_classifier_cifar10

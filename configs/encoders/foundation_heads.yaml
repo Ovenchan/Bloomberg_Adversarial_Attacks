@@ -1,0 +1,33 @@
+# Matched classifier heads for the frozen self-supervised encoders on both datasets
+# (experiments/foundation_classifier_head.py). Every encoder gets the same reference
+# head, BatchNorm1d -> Linear, with the same training settings as configs/encoders/dinov3.yaml.
+# The official test split (CIFAR-10 test / Imagenette val) is used only for the final number.
+seed: 42
+encoders: [dinov2_vits14, dinov3_vits16, dinov3_convnext_base]
+datasets:
+  cifar10:
+    root: data/raw
+    validation_size: 5000            # held out from the official TRAIN split for epoch selection
+    preprocessing: native32_upsample # bilinear 32 -> 224, identical to the native-32 corpus
+    corpus_manifest: data/processed/slice_belief_cifar10_native32_fixed1000/manifest.csv
+  imagenette:
+    root: data/raw
+    size: full
+    validation_size: 1000            # held out from the official TRAIN split (9,469 images)
+    preprocessing: resize_crop       # resize 232, centre crop 224, uint8 -- the Imagenette corpus
+    resize_size: 232
+    corpus_manifest: data/processed/slice_belief_fixed1000/manifest.csv
+image_size: 224
+feature_extraction:
+  batch_size: 128
+  use_amp: true                      # float16 autocast on CUDA
+  num_workers: 4                     # JPEG decoding workers (Imagenette)
+head_training:                       # reference head: BatchNorm1d(hidden) -> Linear(hidden, 10)
+  epochs: 30
+  batch_size: 512
+  learning_rate: 0.001
+  weight_decay: 0.0001
+paths:
+  embeddings_dir: data/processed/embeddings   # <dataset>/<split>_clean_<encoder>_<size>.npz
+  head_dir: data/processed/models
+  results_dir: results/foundation_classifier_heads

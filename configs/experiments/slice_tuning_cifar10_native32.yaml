@@ -1,0 +1,71 @@
+# SLICE hyper-parameter tuning on native-32 CIFAR-10 DEVELOPMENT sources only.
+# Driver: scripts/tune_slice_native32.py (phases: diagnose, screen, confirm, select).
+# Test sources are never used. The winner is written to
+# <results_dir>/tuned_settings.json and must agree with tuned_config (checked by `select`).
+
+base_config: configs/experiments/cifar10_native32_regen.yaml   # corpus, classifier, detector grid
+tuned_config: configs/experiments/slice_belief_cifar10_native32_tuned.yaml
+paths:
+  work_dir: data/processed/slice_tuning_cifar10_native32   # segment + per-trial SLICE caches
+  results_dir: results/slice_tuned_cifar10_native32/tuning # summary.csv, diagnosis, selection
+partition: dev
+screen_sources: 50        # class-balanced development subset for screening
+confirm_sources: 0        # <= 0 means every development source (100)
+cv_folds: 5               # source-grouped CV for the clean-vs-attack detector AUCs
+aopc_ranks: 5             # deletion of the top-k positive superpixels (clean inputs)
+segment_workers: 8
+segmentation_seed: 42
+
+# Reference (original native-32) settings; each trial overrides a subset of them.
+reference:
+  sigma: 0.3
+  segmentation: {kernel_size: 5, max_dist: 200, ratio: 0.2}
+  slice: {num_perturb: 500, n_iterations: 1000, max_steps: 10, tolerance: 3}
+  kernel_width: 0.25
+  ridge_alpha: 1.0
+
+# Diagnosis of the original failure: spread of the class probability over random
+# superpixel perturbations for each fill (reference segmentation, clean dev images).
+diagnosis:
+  images: 16
+  masks: 200
+  sigmas: [0.3, 1.0, 2.0, 4.0, 8.0, 0.0]   # 0.0 = ImageNet-mean colour fill
+
+# Screening batches, run in this order on screen_sources. Later batches were chosen after
+# reading earlier ones: batch 2 varies structure/surrogate settings around the best
+# batch-1 fill (sigma 2) plus sigma 3; batch 3 combines the best structural change
+# (coarse Quickshift, kernel 8) with sigma 1-4.
+screening:
+  batch1_fill:
+    baseline: {sigma: 0.3}
+    sigma1: {sigma: 1.0}
+    sigma2: {sigma: 2.0}
+    sigma4: {sigma: 4.0}
+    sigma8: {sigma: 8.0}
+    mean_fill: {sigma: 0.0}
+  batch2_structure:
+    sigma3: {sigma: 3.0}
+    s2_ks8: {sigma: 2.0, segmentation: {kernel_size: 8}}
+    s2_ks3: {sigma: 2.0, segmentation: {kernel_size: 3}}
+    s2_kw05: {sigma: 2.0, kernel_width: 0.5}
+    s2_np1000: {sigma: 2.0, slice: {num_perturb: 1000}}
+    s2_tol1: {sigma: 2.0, slice: {tolerance: 1}}
+  batch3_combined:
+    s3_ks8: {sigma: 3.0, segmentation: {kernel_size: 8}}
+    s4_ks8: {sigma: 4.0, segmentation: {kernel_size: 8}}
+    s3_ks10: {sigma: 3.0, segmentation: {kernel_size: 10}}
+    s2_ks10: {sigma: 2.0, segmentation: {kernel_size: 10}}
+    s1_ks8: {sigma: 1.0, segmentation: {kernel_size: 8}}
+
+# Confirmation on confirm_sources (rule fixed before this step; see SELECTION_RULE.md).
+confirmation:
+  candidates: [s3_ks8, s4_ks8, s2_ks8]
+  conditional:              # trial -> minimum screening signed CV mean for inclusion
+    s1_ks8: 0.80
+
+# Selection: highest confirmed signed-SLICE CV mean subject to the empty-map limits;
+# candidates within tie_tolerance of the best go to the higher mean-colour-fill AOPC.
+selection:
+  max_zero_map_clean: 0.10
+  max_zero_map_pgd: 0.20
+  tie_tolerance: 0.01
