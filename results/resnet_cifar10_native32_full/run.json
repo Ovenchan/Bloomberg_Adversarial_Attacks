@@ -1,0 +1,11 @@
+{
+  "stage": "both",
+  "encoder": "resnet",
+  "features": "/content/Bloomberg_Adversarial_Attacks/results/resnet_cifar10_native32_full/features",
+  "reused_features": false,
+  "corpus_files": {
+    "manifest.csv": "d4c94a0fe473645da287deceb2b7280e0656b8f7401f0621a4053f9cdf3a1c94",
+    "variants.csv": "3b49a08612bb4723b9e4c6ce1f82d1a72a7dee2da2244f836eb303266b17b0eb",
+    "corpus.json": "5340ecea3bf39bc24919be3155ad78890655070ba512607b3cddf4d75c6baab5"
+  }
+}

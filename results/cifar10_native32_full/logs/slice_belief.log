@@ -1,0 +1,38 @@
+[12:15:28] === stage manifest ===
+[12:15:29] budget: ~38050 explained inputs, projected 63.7 h (limit 10 h)
+[12:15:29] manifest: {'train': 3500, 'dev': 1000, 'cal': 2000, 'test': 3500}
+[12:15:33] === stage corpus ===
+[12:16:10] train: clean accuracy 0.9063 (3172/3500)
+[12:19:55] train/pgd: generated in 225s
+[12:20:10] train/pgd: ASR 3172/3172 = 1.0000
+[12:25:31] train/apgd: generated in 320s
+[12:25:47] train/apgd: ASR 3169/3172 = 0.9991
+[12:29:56] train/cw: generated in 249s
+[12:30:11] train/cw: ASR 2314/3172 = 0.7295
+[12:47:23] train/patch: generated in 1032s
+[12:47:38] train/patch: ASR 2958/3172 = 0.9325
+[12:47:43] dev: clean accuracy 0.9340 (934/1000)
+[12:48:42] dev/pgd: generated in 59s
+[12:48:46] dev/pgd: ASR 934/934 = 1.0000
+[12:49:46] dev/apgd: generated in 60s
+[12:49:50] dev/apgd: ASR 934/934 = 1.0000
+[12:50:59] dev/cw: generated in 69s
+[12:51:03] dev/cw: ASR 698/934 = 0.7473
+[12:55:56] dev/patch: generated in 293s
+[12:56:00] dev/patch: ASR 850/934 = 0.9101
+[12:56:10] cal: clean accuracy 0.9020 (1804/2000)
+[12:56:29] test: clean accuracy 0.9226 (3229/3500)
+[12:59:59] test/pgd: generated in 209s
+[13:00:14] test/pgd: ASR 3229/3229 = 1.0000
+[13:03:45] test/apgd: generated in 211s
+[13:04:00] test/apgd: ASR 3229/3229 = 1.0000
+[13:08:06] test/cw: generated in 246s
+[13:08:21] test/cw: ASR 2357/3229 = 0.7299
+[13:25:32] test/patch: generated in 1031s
+[13:25:46] test/patch: ASR 2989/3229 = 0.9257
+[13:26:05] test/fgsm: generated in 19s
+[13:26:20] test/fgsm: ASR 2342/3229 = 0.7253
+[13:26:20] test/gauss2: prediction changed on 0.040
+[13:26:21] test/gauss4: prediction changed on 0.030
+[13:26:21] test/gauss8: prediction changed on 0.160
+[13:26:22] test/unif8: prediction changed on 0.100

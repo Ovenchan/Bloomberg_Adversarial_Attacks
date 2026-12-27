@@ -1,0 +1,16 @@
+[
+  {
+    "alpha": 0.01,
+    "threshold": 0.6745620292195857,
+    "calibration_fpr": 0.01,
+    "num_calibration": 2000,
+    "rule": "conservative_upper_quantile_strict_v1"
+  },
+  {
+    "alpha": 0.05,
+    "threshold": 0.1321517549648957,
+    "calibration_fpr": 0.05,
+    "num_calibration": 2000,
+    "rule": "conservative_upper_quantile_strict_v1"
+  }
+]

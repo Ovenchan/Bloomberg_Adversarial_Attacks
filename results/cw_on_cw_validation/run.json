@@ -1,0 +1,93 @@
+{
+  "args": {
+    "output": "results/cw_on_cw_validation",
+    "replicates": 2000,
+    "permutations": 100,
+    "subsamples": 10,
+    "cv_repeats": 5,
+    "cv_folds": 5,
+    "only": null
+  },
+  "setups": [
+    [
+      "Imagenette",
+      "configs/experiments/slice_belief_imagenette_fixed1000.yaml",
+      "gradcam",
+      "explanations",
+      "results/slice_belief_fixed1000_cw_train/stage1_detection.csv",
+      "results/slice_belief_fixed1000/tables/stage1_detection.csv"
+    ],
+    [
+      "Imagenette",
+      "configs/experiments/slice_belief_imagenette_fixed1000.yaml",
+      "slice",
+      "explanations",
+      "results/slice_belief_fixed1000_cw_train/stage1_detection.csv",
+      "results/slice_belief_fixed1000/tables/stage1_detection.csv"
+    ],
+    [
+      "Imagenette",
+      "configs/experiments/slice_belief_imagenette_fixed1000.yaml",
+      "belief",
+      "explanations",
+      "results/slice_belief_fixed1000_cw_train/stage1_detection.csv",
+      "results/slice_belief_fixed1000/tables/stage1_detection.csv"
+    ],
+    [
+      "Imagenette",
+      "configs/experiments/slice_belief_imagenette_fixed1000.yaml",
+      "slice_signed",
+      "explanations",
+      "results/slice_belief_fixed1000_cw_train/stage1_detection.csv",
+      "results/slice_belief_fixed1000/tables/stage1_detection.csv"
+    ],
+    [
+      "Imagenette",
+      "configs/experiments/slice_belief_imagenette_fixed1000.yaml",
+      "belief_signed",
+      "explanations",
+      "results/slice_belief_fixed1000_cw_train/stage1_detection.csv",
+      "results/slice_belief_fixed1000/tables/stage1_detection.csv"
+    ],
+    [
+      "Imagenette",
+      "configs/experiments/slice_belief_imagenette_fixed1000.yaml",
+      "confidence",
+      "explanations",
+      "results/slice_belief_fixed1000_cw_train/stage1_detection.csv",
+      "results/slice_belief_fixed1000/tables/stage1_detection.csv"
+    ],
+    [
+      "Imagenette",
+      "configs/experiments/slice_belief_imagenette_fixed1000.yaml",
+      "resnet_pool",
+      "results/resnet_representation_fixed1000_cw_train/features",
+      "results/resnet_representation_fixed1000_cw_train/stage1_detection.csv",
+      "results/resnet_representation_fixed1000_complete/stage1_detection.csv"
+    ],
+    [
+      "Imagenette",
+      "configs/experiments/slice_belief_imagenette_fixed1000.yaml",
+      "dinov2_observer",
+      "results/dinov2_observer_fixed1000/features",
+      "results/dinov2_observer_fixed1000_cw_train/stage1_detection.csv",
+      "results/dinov2_observer_fixed1000/stage1_detection.csv"
+    ],
+    [
+      "CIFAR-10",
+      "configs/experiments/slice_belief_cifar10_native32_fixed1000.yaml",
+      "resnet_pool",
+      "results/resnet_representation_cifar10_native32/features",
+      "results/resnet_representation_cifar10_native32_cw_train/stage1_detection.csv",
+      "results/resnet_representation_cifar10_native32/stage1_detection.csv"
+    ],
+    [
+      "CIFAR-10",
+      "configs/experiments/slice_belief_cifar10_native32_fixed1000.yaml",
+      "dinov2_observer",
+      "results/dinov2_observer_cifar10_native32/features",
+      "results/dinov2_observer_cifar10_native32_cw_train/stage1_detection.csv",
+      "results/dinov2_observer_cifar10_native32/stage1_detection.csv"
+    ]
+  ]
+}
