@@ -1,0 +1,388 @@
+{
+  "config": {
+    "seed": 42,
+    "experiment_seeds": [
+      42,
+      123,
+      2026
+    ],
+    "device": "auto",
+    "paths": {
+      "root": "data/raw",
+      "work_dir": "data/processed/cifar10_native32_full",
+      "results_dir": "results/cifar10_native32_full"
+    },
+    "dataset": {
+      "name": "cifar10",
+      "resize_size": 224,
+      "image_size": 224,
+      "attack_size": 32,
+      "subset_per_class": null
+    },
+    "partitions_per_class": {
+      "train": 0.35,
+      "dev": 0.1,
+      "cal": 0.2,
+      "test": 0.35
+    },
+    "panels_per_class": {
+      "noise": 10,
+      "stability": 2
+    },
+    "sigma_selection_images": 50,
+    "model": {
+      "weights": "IMAGENET1K_V2",
+      "target_layer": "layer4.2",
+      "head_checkpoint": "data/processed/models/resnet50_cifar10_head.pt"
+    },
+    "attack_batch_size": 20,
+    "attacks": {
+      "pgd": {
+        "epsilon": 0.03137254901960784,
+        "alpha": 0.00784313725490196,
+        "steps": 20,
+        "random_start": true
+      },
+      "apgd": {
+        "norm": "Linf",
+        "eps": 0.03137254901960784,
+        "steps": 20,
+        "n_restarts": 1,
+        "seed": 42,
+        "loss": "ce",
+        "eot_iter": 1,
+        "rho": 0.75,
+        "verbose": false
+      },
+      "cw": {
+        "c": 1.0,
+        "kappa": 0.0,
+        "steps": 100,
+        "lr": 0.01
+      },
+      "patch": {
+        "patch_size": 7,
+        "steps": 100,
+        "learning_rate": 0.05
+      },
+      "fgsm": {
+        "eps": 0.03137254901960784
+      }
+    },
+    "partition_attacks": {
+      "train": [
+        "pgd",
+        "apgd",
+        "cw",
+        "patch"
+      ],
+      "dev": [
+        "pgd",
+        "apgd",
+        "cw",
+        "patch"
+      ],
+      "test": [
+        "pgd",
+        "apgd",
+        "cw",
+        "patch",
+        "fgsm"
+      ]
+    },
+    "noise": {
+      "gauss2": {
+        "kind": "gaussian",
+        "scale": 0.00784313725490196
+      },
+      "gauss4": {
+        "kind": "gaussian",
+        "scale": 0.01568627450980392
+      },
+      "gauss8": {
+        "kind": "gaussian",
+        "scale": 0.03137254901960784
+      },
+      "unif8": {
+        "kind": "uniform",
+        "scale": 0.03137254901960784
+      }
+    },
+    "explainers": {
+      "segmentation": {
+        "kernel_size": 5,
+        "max_dist": 200,
+        "ratio": 0.2,
+        "seed": 42
+      },
+      "sigma_values": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "query_batch_size": 250,
+      "use_amp": true,
+      "segmentation_workers": 16,
+      "slice": {
+        "num_perturb": 500,
+        "n_iterations": 1000,
+        "max_steps": 10,
+        "tolerance": 3
+      },
+      "belief": {
+        "num_perturb": 500,
+        "slack": 1e-06
+      },
+      "grid_size": 14,
+      "checkpoint_every": 20
+    },
+    "detector": {
+      "C_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "max_iter": 5000
+    },
+    "evaluation": {
+      "fpr_targets": [
+        0.01,
+        0.05
+      ],
+      "bootstrap_replicates": 2000,
+      "max_matched_train": 1000
+    },
+    "stage2_folds": {
+      "cw": [
+        "pgd",
+        "apgd",
+        "patch"
+      ],
+      "patch": [
+        "pgd",
+        "apgd",
+        "cw"
+      ],
+      "apgd": [
+        "pgd",
+        "cw",
+        "patch"
+      ]
+    },
+    "budget": {
+      "max_hours": 10,
+      "allow_over_budget": true,
+      "seconds_per_explained_input": 5.6,
+      "corpus_seconds_per_source": 1.5,
+      "explained_per_source": {
+        "train": 4.3,
+        "dev": 4.5,
+        "cal": 1.0,
+        "test": 4.6
+      }
+    },
+    "quality": {
+      "repeats": 5,
+      "aopc_ranks": 5
+    }
+  },
+  "method": "dinov2_observer",
+  "attack_target": "ResNet-50",
+  "feature_source": "/content/Bloomberg_Adversarial_Attacks/results/dinov2_cifar10_native32_full/features",
+  "feature_hashes": {
+    "train_clean.npz": "29e33f1c48476bc648dd81f5962a53614c9dd0c57d30e7ffe4b47fbf727f84cf",
+    "train_pgd.npz": "660dad69e803955adccb555b7511248cf9c6795818def74afb29056cfb13e36a",
+    "train_apgd.npz": "7df25c18ea4b9f4619aee2eab99dc1c95533cefe20e97dc56bd58de763749137",
+    "train_cw.npz": "ebbab4affb14c8d4e7b40806e2df259dc18907104210b08a314a2e96de4ac13d",
+    "train_patch.npz": "16deaa109056a5420ffdacdd341e095b33329f83c2fbb903f7f5f01998265dea",
+    "dev_clean.npz": "06ccf246fd1ef8b61c6c38230dbc6c86f5ee108e8bb2016d4ef989b20caf4ee2",
+    "dev_pgd.npz": "4b22d985def8cbdf5ae9ea32b1ca712f3c1f2cfc7be0c7deed768293e9161601",
+    "dev_apgd.npz": "31a4ccbb4240bc7864affe59160ced34784cef729f1b2ccdece2cc6edd339b18",
+    "dev_cw.npz": "37bc6850c807e3dbc5c7956ce14a708c13f7f5a7d18c0f9c564d935422caba56",
+    "dev_patch.npz": "c6e80c47fdf30a43918a02c3a7c1efd5cdc4ac913767e3679ca56e36703b1d60",
+    "cal_clean.npz": "2453f031264ad4ffd0bc52370874327e3b740a06b8cf37dee3dce7bb1dc68852",
+    "test_clean.npz": "b1e05b3bb5ce56025d75af7f360c728a82d56de7a2d6f3be9a23a7144b6ccda2",
+    "test_pgd.npz": "7055ee5f80026117d477782fea10b275fa25c3d68c6338f90c687d23a496142f",
+    "test_apgd.npz": "98e9adaeac30ac47871116837f31793bcd69a3d1282cd18a6241053d32b6fc15",
+    "test_cw.npz": "972728e9ae18fdc13f7ed435d4dc8b9d1d6db1836dc425389bca8464f1cfd1f8",
+    "test_patch.npz": "35b54fd5eb22b4243c3839f1c5cfdc92e888506c1231dc580335c7d94898198c",
+    "test_fgsm.npz": "7ca6ffb615c0a601b750736758033197fcddc5334f38bd80afd9a5852961a1bb",
+    "test_gauss2.npz": "cdc4a48a06d0e544c0a842d7df911c3707a790c8bb3ffeac55ad8a5b84358f96",
+    "test_gauss4.npz": "00fad22f38a63309b2f44dd0e61821eb1807cae4150a18662af0b3b341e89a6b",
+    "test_gauss8.npz": "62719f6ca892ff08ed09be58ce8dab22719b253afcaa843d46fba72af27357cc",
+    "test_unif8.npz": "5c4f10d782bc0ff4ec32e3f52bdc0aa1f31ee5ee5a673655bdc187cc3d0ffa66"
+  },
+  "corpus_files": {
+    "manifest.csv": "d4c94a0fe473645da287deceb2b7280e0656b8f7401f0621a4053f9cdf3a1c94",
+    "variants.csv": "3b49a08612bb4723b9e4c6ce1f82d1a72a7dee2da2244f836eb303266b17b0eb",
+    "corpus.json": "5340ecea3bf39bc24919be3155ad78890655070ba512607b3cddf4d75c6baab5"
+  },
+  "original_feature_provenance": {
+    "method": "dinov2_observer",
+    "feature_dimension": 384,
+    "weights": "IMAGENET1K_V2",
+    "attack_target": "ResNet-50",
+    "success_mask_source": "saved ResNet predictions",
+    "prediction_policy": "record",
+    "original_versions": {
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "torchattacks": "3.5.1",
+      "scikit-learn": "1.6.1",
+      "scikit-image": "0.25.2",
+      "numpy": "2.1.3",
+      "scipy": "1.16.3"
+    },
+    "corpus_files": {
+      "manifest.csv": "d4c94a0fe473645da287deceb2b7280e0656b8f7401f0621a4053f9cdf3a1c94",
+      "variants.csv": "3b49a08612bb4723b9e4c6ce1f82d1a72a7dee2da2244f836eb303266b17b0eb",
+      "corpus.json": "5340ecea3bf39bc24919be3155ad78890655070ba512607b3cddf4d75c6baab5"
+    },
+    "device": "cuda",
+    "torch": "2.11.0+cu128",
+    "normalization": "ImageNet normalization once per encoder on unchanged raw pixels",
+    "blocks": {
+      "cal_clean": {
+        "tensor_sha256": "e257dfdcaad4923388064c5c49308fa19605829123f250f9e21bd7fbefe1afb9",
+        "rows": 2000,
+        "feature_seconds": 3.4984604959900025,
+        "seconds_per_image": 0.0017492302479950013
+      },
+      "dev_apgd": {
+        "tensor_sha256": "c268af857ddab0b15b7b80cb0faa908ff1af30d35097dc7184250e0d7eef9f0a",
+        "rows": 1000,
+        "feature_seconds": 1.6270158999959676,
+        "seconds_per_image": 0.0016270158999959676
+      },
+      "dev_clean": {
+        "tensor_sha256": "3536b8693e93b6d7bd0b572341d1dc96c03894c9cb4cd239f5dd1bd82f5413e2",
+        "rows": 1000,
+        "feature_seconds": 1.6266675969982316,
+        "seconds_per_image": 0.0016266675969982317
+      },
+      "dev_cw": {
+        "tensor_sha256": "1020580be4a33c895f4e4bf6f623737c8892360c8d386e02c37dc45e9a7efa3e",
+        "rows": 1000,
+        "feature_seconds": 1.6277346779952495,
+        "seconds_per_image": 0.0016277346779952496
+      },
+      "dev_patch": {
+        "tensor_sha256": "931a304877fcc1f9435cdca4b5656b1bb56aba0b786cc18a9124f4eb38bd0b8e",
+        "rows": 1000,
+        "feature_seconds": 1.632557088001704,
+        "seconds_per_image": 0.001632557088001704
+      },
+      "dev_pgd": {
+        "tensor_sha256": "33d17962b49935261132f0a9f2ffbac3c9997e277e08eb959560f732dd785e73",
+        "rows": 1000,
+        "feature_seconds": 1.6388660069951584,
+        "seconds_per_image": 0.0016388660069951585
+      },
+      "test_apgd": {
+        "tensor_sha256": "8aeb4f9409c8164d77c85b3b8e3e2e9f955e4b4c55a722be52375affc9712a53",
+        "rows": 3500,
+        "feature_seconds": 5.745822147006038,
+        "seconds_per_image": 0.0016416634705731538
+      },
+      "test_clean": {
+        "tensor_sha256": "46294d51a099e4a79f332e805d5603229494217708a18b449844aba949a8e025",
+        "rows": 3500,
+        "feature_seconds": 5.741359357001784,
+        "seconds_per_image": 0.0016403883877147954
+      },
+      "test_cw": {
+        "tensor_sha256": "02b12de5efb506db3e29907106b158d91e8f64e096715bd672c5844cc4a64fc1",
+        "rows": 3500,
+        "feature_seconds": 5.766459055996165,
+        "seconds_per_image": 0.0016475597302846186
+      },
+      "test_fgsm": {
+        "tensor_sha256": "23011ee9c6ff96269f7f8edf49b7c3833f90e1e449ba2bdfd80459f176f695cd",
+        "rows": 3500,
+        "feature_seconds": 5.742896358990038,
+        "seconds_per_image": 0.0016408275311400107
+      },
+      "test_gauss2": {
+        "tensor_sha256": "50618e596021c8742a19b42ab76c8723d2c1a675c248f8fd08c59301e3fc2170",
+        "rows": 100,
+        "feature_seconds": 0.1613767739981995,
+        "seconds_per_image": 0.001613767739981995
+      },
+      "test_gauss4": {
+        "tensor_sha256": "2d19afb28581a08fe17af178c9b0277d8e157736b4d9f26508cfeae9c1161c5d",
+        "rows": 100,
+        "feature_seconds": 0.16038464100347483,
+        "seconds_per_image": 0.0016038464100347483
+      },
+      "test_gauss8": {
+        "tensor_sha256": "b2f1e4d2412aefe80f68e37706dfa8f86d3ce073eaa967cc45e2c32bd8d4484f",
+        "rows": 100,
+        "feature_seconds": 0.16159846799928346,
+        "seconds_per_image": 0.0016159846799928346
+      },
+      "test_patch": {
+        "tensor_sha256": "792a2989da7291a4316e466161aa3985ace86a2bc04347fccdf766e6c5d546d5",
+        "rows": 3500,
+        "feature_seconds": 5.760064112006148,
+        "seconds_per_image": 0.001645732603430328
+      },
+      "test_pgd": {
+        "tensor_sha256": "5898d6345379d5a99fb8fb58e9ada2fc604989da53f704f18e6911cf8b083d84",
+        "rows": 3500,
+        "feature_seconds": 5.782414493989563,
+        "seconds_per_image": 0.001652118426854161
+      },
+      "test_unif8": {
+        "tensor_sha256": "200caf40cc5c2deef5d76dcc3b5186579deb6b3187d713c12eca20f88eebd0e0",
+        "rows": 100,
+        "feature_seconds": 0.1603117319973535,
+        "seconds_per_image": 0.001603117319973535
+      },
+      "train_apgd": {
+        "tensor_sha256": "8231c81b77eb5287b0b02c677291a4df4a551305a8fc1b0fbece750914923c5a",
+        "rows": 3500,
+        "feature_seconds": 5.7666018509844434,
+        "seconds_per_image": 0.0016476005288526981
+      },
+      "train_clean": {
+        "tensor_sha256": "a71ba432783ac7e717fe2384cc851f18e7427897943d5533cd920b79fd00e1f2",
+        "rows": 3500,
+        "feature_seconds": 5.760369586982051,
+        "seconds_per_image": 0.0016458198819948719
+      },
+      "train_cw": {
+        "tensor_sha256": "ceede03436d8fb0597eb08a80827203baab5ba56b8f9562815bc3de411e8dbaf",
+        "rows": 3500,
+        "feature_seconds": 5.748949197000911,
+        "seconds_per_image": 0.0016425569134288318
+      },
+      "train_patch": {
+        "tensor_sha256": "07dd3a252db07856ca90ffb74681d38f61d0e9f7e858ab5fa3da0609becb5d44",
+        "rows": 3500,
+        "feature_seconds": 5.768543119009337,
+        "seconds_per_image": 0.0016481551768598105
+      },
+      "train_pgd": {
+        "tensor_sha256": "1f56b8b2782f65ff625a278c5d4a1e0e7f3e0f5423ff721936fb367e677eea2c",
+        "rows": 3500,
+        "feature_seconds": 5.781739379004648,
+        "seconds_per_image": 0.001651925536858471
+      }
+    },
+    "observer": {
+      "model": "dinov2_vits14",
+      "weights_sha256": "3ecd7d7f40ca78a799ca36ef8e09892a961759a972f62485590e9fe167f1aef8",
+      "feature": "CLS embedding",
+      "classification_head": null
+    },
+    "prediction_mismatch_count": 47
+  },
+  "mask_policy": "Original corpus eligibility and successful-attack masks, unchanged",
+  "bootstrap_scope": "Mixture minus matched PGD-only, primary seed only; calibration resampled",
+  "reference": "experiments/slice_belief_analysis.py::SliceBeliefAnalysis.stage2",
+  "reference_code_sha256": "ebc4461a7ad68f75c3eaa2240f8493daf0fe0e9a28c90ac1da0ee800401c8b42"
+}

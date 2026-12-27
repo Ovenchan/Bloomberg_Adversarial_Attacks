@@ -1,0 +1,251 @@
+dataset,features,method,repeat,fold,n_test_clean,n_test_cw,auc
+Imagenette,Grad-CAM,gradcam,0,0,160,148,0.6094172297297298
+Imagenette,Grad-CAM,gradcam,0,1,160,146,0.6038099315068494
+Imagenette,Grad-CAM,gradcam,0,2,160,143,0.6027534965034965
+Imagenette,Grad-CAM,gradcam,0,3,160,148,0.5840371621621622
+Imagenette,Grad-CAM,gradcam,0,4,160,145,0.6122844827586207
+Imagenette,Grad-CAM,gradcam,1,0,160,144,0.5963541666666666
+Imagenette,Grad-CAM,gradcam,1,1,160,146,0.544306506849315
+Imagenette,Grad-CAM,gradcam,1,2,160,148,0.6512246621621621
+Imagenette,Grad-CAM,gradcam,1,3,160,148,0.6329814189189189
+Imagenette,Grad-CAM,gradcam,1,4,160,144,0.6336805555555556
+Imagenette,Grad-CAM,gradcam,2,0,160,147,0.5928571428571429
+Imagenette,Grad-CAM,gradcam,2,1,160,146,0.639083904109589
+Imagenette,Grad-CAM,gradcam,2,2,160,148,0.6164695945945946
+Imagenette,Grad-CAM,gradcam,2,3,160,144,0.6126302083333334
+Imagenette,Grad-CAM,gradcam,2,4,160,145,0.6
+Imagenette,Grad-CAM,gradcam,3,0,160,140,0.5826785714285714
+Imagenette,Grad-CAM,gradcam,3,1,160,140,0.5886160714285714
+Imagenette,Grad-CAM,gradcam,3,2,160,155,0.6508870967741935
+Imagenette,Grad-CAM,gradcam,3,3,160,151,0.6296771523178808
+Imagenette,Grad-CAM,gradcam,3,4,160,144,0.5962239583333333
+Imagenette,Grad-CAM,gradcam,4,0,160,145,0.6073275862068965
+Imagenette,Grad-CAM,gradcam,4,1,160,147,0.5784863945578231
+Imagenette,Grad-CAM,gradcam,4,2,160,147,0.6128401360544218
+Imagenette,Grad-CAM,gradcam,4,3,160,148,0.6284628378378379
+Imagenette,Grad-CAM,gradcam,4,4,160,143,0.6322552447552447
+Imagenette,SLICE,slice,0,0,160,148,0.5791385135135135
+Imagenette,SLICE,slice,0,1,160,146,0.5579195205479452
+Imagenette,SLICE,slice,0,2,160,143,0.5228583916083916
+Imagenette,SLICE,slice,0,3,160,148,0.5559966216216217
+Imagenette,SLICE,slice,0,4,160,145,0.5402155172413793
+Imagenette,SLICE,slice,1,0,160,144,0.5756510416666667
+Imagenette,SLICE,slice,1,1,160,146,0.5974315068493151
+Imagenette,SLICE,slice,1,2,160,148,0.5405405405405406
+Imagenette,SLICE,slice,1,3,160,148,0.5190033783783784
+Imagenette,SLICE,slice,1,4,160,144,0.6030815972222222
+Imagenette,SLICE,slice,2,0,160,147,0.5690051020408163
+Imagenette,SLICE,slice,2,1,160,146,0.5413955479452055
+Imagenette,SLICE,slice,2,2,160,148,0.5570523648648649
+Imagenette,SLICE,slice,2,3,160,144,0.5144965277777778
+Imagenette,SLICE,slice,2,4,160,145,0.5570689655172414
+Imagenette,SLICE,slice,3,0,160,140,0.5902232142857143
+Imagenette,SLICE,slice,3,1,160,140,0.5444642857142857
+Imagenette,SLICE,slice,3,2,160,155,0.5195967741935484
+Imagenette,SLICE,slice,3,3,160,151,0.5795529801324504
+Imagenette,SLICE,slice,3,4,160,144,0.5440104166666667
+Imagenette,SLICE,slice,4,0,160,145,0.5260344827586206
+Imagenette,SLICE,slice,4,1,160,147,0.54421768707483
+Imagenette,SLICE,slice,4,2,160,147,0.5577380952380953
+Imagenette,SLICE,slice,4,3,160,148,0.5692567567567568
+Imagenette,SLICE,slice,4,4,160,143,0.5582167832167833
+Imagenette,BELIEF,belief,0,0,160,148,0.5770692567567568
+Imagenette,BELIEF,belief,0,1,160,146,0.5437071917808219
+Imagenette,BELIEF,belief,0,2,160,143,0.5238199300699301
+Imagenette,BELIEF,belief,0,3,160,148,0.552491554054054
+Imagenette,BELIEF,belief,0,4,160,145,0.5448706896551724
+Imagenette,BELIEF,belief,1,0,160,144,0.576171875
+Imagenette,BELIEF,belief,1,1,160,146,0.5872431506849315
+Imagenette,BELIEF,belief,1,2,160,148,0.5380912162162163
+Imagenette,BELIEF,belief,1,3,160,148,0.526097972972973
+Imagenette,BELIEF,belief,1,4,160,144,0.6092013888888889
+Imagenette,BELIEF,belief,2,0,160,147,0.559141156462585
+Imagenette,BELIEF,belief,2,1,160,146,0.5452910958904109
+Imagenette,BELIEF,belief,2,2,160,148,0.5605152027027027
+Imagenette,BELIEF,belief,2,3,160,144,0.4974392361111111
+Imagenette,BELIEF,belief,2,4,160,145,0.5576293103448275
+Imagenette,BELIEF,belief,3,0,160,140,0.5960714285714286
+Imagenette,BELIEF,belief,3,1,160,140,0.5565625
+Imagenette,BELIEF,belief,3,2,160,155,0.5216129032258064
+Imagenette,BELIEF,belief,3,3,160,151,0.5725993377483444
+Imagenette,BELIEF,belief,3,4,160,144,0.5296875
+Imagenette,BELIEF,belief,4,0,160,145,0.5245258620689656
+Imagenette,BELIEF,belief,4,1,160,147,0.5528486394557823
+Imagenette,BELIEF,belief,4,2,160,147,0.5572704081632653
+Imagenette,BELIEF,belief,4,3,160,148,0.5744510135135135
+Imagenette,BELIEF,belief,4,4,160,143,0.5617132867132867
+Imagenette,SLICE signed,slice_signed,0,0,160,148,0.7256756756756757
+Imagenette,SLICE signed,slice_signed,0,1,160,146,0.7259417808219178
+Imagenette,SLICE signed,slice_signed,0,2,160,143,0.7108828671328671
+Imagenette,SLICE signed,slice_signed,0,3,160,148,0.7203969594594595
+Imagenette,SLICE signed,slice_signed,0,4,160,145,0.6949568965517241
+Imagenette,SLICE signed,slice_signed,1,0,160,144,0.7155381944444444
+Imagenette,SLICE signed,slice_signed,1,1,160,146,0.7113013698630137
+Imagenette,SLICE signed,slice_signed,1,2,160,148,0.7069256756756757
+Imagenette,SLICE signed,slice_signed,1,3,160,148,0.707981418918919
+Imagenette,SLICE signed,slice_signed,1,4,160,144,0.7274739583333333
+Imagenette,SLICE signed,slice_signed,2,0,160,147,0.7201530612244897
+Imagenette,SLICE signed,slice_signed,2,1,160,146,0.6772260273972602
+Imagenette,SLICE signed,slice_signed,2,2,160,148,0.7398226351351351
+Imagenette,SLICE signed,slice_signed,2,3,160,144,0.6512152777777778
+Imagenette,SLICE signed,slice_signed,2,4,160,145,0.7524137931034482
+Imagenette,SLICE signed,slice_signed,3,0,160,140,0.6933928571428571
+Imagenette,SLICE signed,slice_signed,3,1,160,140,0.7211607142857143
+Imagenette,SLICE signed,slice_signed,3,2,160,155,0.6930645161290323
+Imagenette,SLICE signed,slice_signed,3,3,160,151,0.7206539735099338
+Imagenette,SLICE signed,slice_signed,3,4,160,144,0.7163194444444444
+Imagenette,SLICE signed,slice_signed,4,0,160,145,0.6824568965517241
+Imagenette,SLICE signed,slice_signed,4,1,160,147,0.7471938775510204
+Imagenette,SLICE signed,slice_signed,4,2,160,147,0.7183248299319728
+Imagenette,SLICE signed,slice_signed,4,3,160,148,0.7394003378378379
+Imagenette,SLICE signed,slice_signed,4,4,160,143,0.6872814685314685
+Imagenette,BELIEF signed,belief_signed,0,0,160,148,0.7200168918918919
+Imagenette,BELIEF signed,belief_signed,0,1,160,146,0.7081335616438356
+Imagenette,BELIEF signed,belief_signed,0,2,160,143,0.7008304195804196
+Imagenette,BELIEF signed,belief_signed,0,3,160,148,0.7118243243243243
+Imagenette,BELIEF signed,belief_signed,0,4,160,145,0.6903879310344827
+Imagenette,BELIEF signed,belief_signed,1,0,160,144,0.70234375
+Imagenette,BELIEF signed,belief_signed,1,1,160,146,0.7029109589041096
+Imagenette,BELIEF signed,belief_signed,1,2,160,148,0.7010979729729729
+Imagenette,BELIEF signed,belief_signed,1,3,160,148,0.6977618243243243
+Imagenette,BELIEF signed,belief_signed,1,4,160,144,0.7163628472222222
+Imagenette,BELIEF signed,belief_signed,2,0,160,147,0.7065901360544218
+Imagenette,BELIEF signed,belief_signed,2,1,160,146,0.6687928082191781
+Imagenette,BELIEF signed,belief_signed,2,2,160,148,0.730320945945946
+Imagenette,BELIEF signed,belief_signed,2,3,160,144,0.6335503472222223
+Imagenette,BELIEF signed,belief_signed,2,4,160,145,0.7534051724137931
+Imagenette,BELIEF signed,belief_signed,3,0,160,140,0.6827232142857143
+Imagenette,BELIEF signed,belief_signed,3,1,160,140,0.7164732142857143
+Imagenette,BELIEF signed,belief_signed,3,2,160,155,0.6920967741935484
+Imagenette,BELIEF signed,belief_signed,3,3,160,151,0.7155629139072848
+Imagenette,BELIEF signed,belief_signed,3,4,160,144,0.7025607638888889
+Imagenette,BELIEF signed,belief_signed,4,0,160,145,0.665
+Imagenette,BELIEF signed,belief_signed,4,1,160,147,0.7357993197278911
+Imagenette,BELIEF signed,belief_signed,4,2,160,147,0.7059098639455782
+Imagenette,BELIEF signed,belief_signed,4,3,160,148,0.7388513513513514
+Imagenette,BELIEF signed,belief_signed,4,4,160,143,0.6925699300699301
+Imagenette,Confidence baseline,confidence,0,0,160,148,0.7274070945945946
+Imagenette,Confidence baseline,confidence,0,1,160,146,0.7298801369863014
+Imagenette,Confidence baseline,confidence,0,2,160,143,0.7644230769230769
+Imagenette,Confidence baseline,confidence,0,3,160,148,0.7592483108108108
+Imagenette,Confidence baseline,confidence,0,4,160,145,0.7373275862068965
+Imagenette,Confidence baseline,confidence,1,0,160,144,0.7465277777777778
+Imagenette,Confidence baseline,confidence,1,1,160,146,0.745333904109589
+Imagenette,Confidence baseline,confidence,1,2,160,148,0.7546875
+Imagenette,Confidence baseline,confidence,1,3,160,148,0.7396537162162162
+Imagenette,Confidence baseline,confidence,1,4,160,144,0.7487413194444444
+Imagenette,Confidence baseline,confidence,2,0,160,147,0.7499574829931973
+Imagenette,Confidence baseline,confidence,2,1,160,146,0.742679794520548
+Imagenette,Confidence baseline,confidence,2,2,160,148,0.7777449324324325
+Imagenette,Confidence baseline,confidence,2,3,160,144,0.715625
+Imagenette,Confidence baseline,confidence,2,4,160,145,0.7381896551724138
+Imagenette,Confidence baseline,confidence,3,0,160,140,0.6994196428571429
+Imagenette,Confidence baseline,confidence,3,1,160,140,0.7715625
+Imagenette,Confidence baseline,confidence,3,2,160,155,0.7239112903225806
+Imagenette,Confidence baseline,confidence,3,3,160,151,0.7911009933774834
+Imagenette,Confidence baseline,confidence,3,4,160,144,0.7370659722222223
+Imagenette,Confidence baseline,confidence,4,0,160,145,0.7515086206896552
+Imagenette,Confidence baseline,confidence,4,1,160,147,0.770578231292517
+Imagenette,Confidence baseline,confidence,4,2,160,147,0.744515306122449
+Imagenette,Confidence baseline,confidence,4,3,160,148,0.7572635135135135
+Imagenette,Confidence baseline,confidence,4,4,160,143,0.7112325174825175
+Imagenette,ResNet pooled,resnet_pool,0,0,160,148,0.8476351351351351
+Imagenette,ResNet pooled,resnet_pool,0,1,160,146,0.8095034246575342
+Imagenette,ResNet pooled,resnet_pool,0,2,160,143,0.8317744755244755
+Imagenette,ResNet pooled,resnet_pool,0,3,160,148,0.8671030405405405
+Imagenette,ResNet pooled,resnet_pool,0,4,160,145,0.8542672413793103
+Imagenette,ResNet pooled,resnet_pool,1,0,160,144,0.8245225694444445
+Imagenette,ResNet pooled,resnet_pool,1,1,160,146,0.8199486301369863
+Imagenette,ResNet pooled,resnet_pool,1,2,160,148,0.8261824324324324
+Imagenette,ResNet pooled,resnet_pool,1,3,160,148,0.8235219594594595
+Imagenette,ResNet pooled,resnet_pool,1,4,160,144,0.8378038194444445
+Imagenette,ResNet pooled,resnet_pool,2,0,160,147,0.8152210884353741
+Imagenette,ResNet pooled,resnet_pool,2,1,160,146,0.8424657534246576
+Imagenette,ResNet pooled,resnet_pool,2,2,160,148,0.8402871621621621
+Imagenette,ResNet pooled,resnet_pool,2,3,160,144,0.8607204861111111
+Imagenette,ResNet pooled,resnet_pool,2,4,160,145,0.8496551724137931
+Imagenette,ResNet pooled,resnet_pool,3,0,160,140,0.8200446428571428
+Imagenette,ResNet pooled,resnet_pool,3,1,160,140,0.8475892857142857
+Imagenette,ResNet pooled,resnet_pool,3,2,160,155,0.8461693548387097
+Imagenette,ResNet pooled,resnet_pool,3,3,160,151,0.8282698675496689
+Imagenette,ResNet pooled,resnet_pool,3,4,160,144,0.8412326388888889
+Imagenette,ResNet pooled,resnet_pool,4,0,160,145,0.8288362068965517
+Imagenette,ResNet pooled,resnet_pool,4,1,160,147,0.8343112244897959
+Imagenette,ResNet pooled,resnet_pool,4,2,160,147,0.8377976190476191
+Imagenette,ResNet pooled,resnet_pool,4,3,160,148,0.8466638513513514
+Imagenette,ResNet pooled,resnet_pool,4,4,160,143,0.8029283216783217
+Imagenette,DINOv2,dinov2_observer,0,0,160,148,0.6079391891891892
+Imagenette,DINOv2,dinov2_observer,0,1,160,146,0.5898116438356165
+Imagenette,DINOv2,dinov2_observer,0,2,160,143,0.6249125874125874
+Imagenette,DINOv2,dinov2_observer,0,3,160,148,0.6083192567567568
+Imagenette,DINOv2,dinov2_observer,0,4,160,145,0.6212931034482758
+Imagenette,DINOv2,dinov2_observer,1,0,160,144,0.60546875
+Imagenette,DINOv2,dinov2_observer,1,1,160,146,0.6053938356164383
+Imagenette,DINOv2,dinov2_observer,1,2,160,148,0.5910472972972973
+Imagenette,DINOv2,dinov2_observer,1,3,160,148,0.6066300675675675
+Imagenette,DINOv2,dinov2_observer,1,4,160,144,0.6204427083333334
+Imagenette,DINOv2,dinov2_observer,2,0,160,147,0.6007653061224489
+Imagenette,DINOv2,dinov2_observer,2,1,160,146,0.6065068493150685
+Imagenette,DINOv2,dinov2_observer,2,2,160,148,0.612964527027027
+Imagenette,DINOv2,dinov2_observer,2,3,160,144,0.6143663194444444
+Imagenette,DINOv2,dinov2_observer,2,4,160,145,0.607801724137931
+Imagenette,DINOv2,dinov2_observer,3,0,160,140,0.6154910714285714
+Imagenette,DINOv2,dinov2_observer,3,1,160,140,0.6183035714285714
+Imagenette,DINOv2,dinov2_observer,3,2,160,155,0.6080645161290322
+Imagenette,DINOv2,dinov2_observer,3,3,160,151,0.5925496688741722
+Imagenette,DINOv2,dinov2_observer,3,4,160,144,0.5974826388888889
+Imagenette,DINOv2,dinov2_observer,4,0,160,145,0.6180603448275862
+Imagenette,DINOv2,dinov2_observer,4,1,160,147,0.615093537414966
+Imagenette,DINOv2,dinov2_observer,4,2,160,147,0.5960884353741497
+Imagenette,DINOv2,dinov2_observer,4,3,160,148,0.6063766891891892
+Imagenette,DINOv2,dinov2_observer,4,4,160,143,0.6037587412587413
+CIFAR-10,ResNet pooled,resnet_pool,0,0,160,115,0.7335869565217391
+CIFAR-10,ResNet pooled,resnet_pool,0,1,160,106,0.7254127358490566
+CIFAR-10,ResNet pooled,resnet_pool,0,2,160,106,0.6873231132075471
+CIFAR-10,ResNet pooled,resnet_pool,0,3,160,115,0.7396739130434783
+CIFAR-10,ResNet pooled,resnet_pool,0,4,160,105,0.7398809523809524
+CIFAR-10,ResNet pooled,resnet_pool,1,0,160,114,0.6899671052631579
+CIFAR-10,ResNet pooled,resnet_pool,1,1,160,117,0.7113782051282052
+CIFAR-10,ResNet pooled,resnet_pool,1,2,160,102,0.722671568627451
+CIFAR-10,ResNet pooled,resnet_pool,1,3,160,109,0.7528669724770642
+CIFAR-10,ResNet pooled,resnet_pool,1,4,160,105,0.7151785714285714
+CIFAR-10,ResNet pooled,resnet_pool,2,0,160,102,0.712438725490196
+CIFAR-10,ResNet pooled,resnet_pool,2,1,160,123,0.7584857723577236
+CIFAR-10,ResNet pooled,resnet_pool,2,2,160,113,0.7349557522123894
+CIFAR-10,ResNet pooled,resnet_pool,2,3,160,103,0.6737864077669903
+CIFAR-10,ResNet pooled,resnet_pool,2,4,160,106,0.7594339622641509
+CIFAR-10,ResNet pooled,resnet_pool,3,0,160,114,0.740844298245614
+CIFAR-10,ResNet pooled,resnet_pool,3,1,160,103,0.6897451456310679
+CIFAR-10,ResNet pooled,resnet_pool,3,2,160,112,0.7135044642857142
+CIFAR-10,ResNet pooled,resnet_pool,3,3,160,112,0.7311941964285714
+CIFAR-10,ResNet pooled,resnet_pool,3,4,160,106,0.7160966981132075
+CIFAR-10,ResNet pooled,resnet_pool,4,0,160,111,0.7487612612612613
+CIFAR-10,ResNet pooled,resnet_pool,4,1,160,112,0.7508928571428571
+CIFAR-10,ResNet pooled,resnet_pool,4,2,160,107,0.7329439252336448
+CIFAR-10,ResNet pooled,resnet_pool,4,3,160,107,0.6920560747663551
+CIFAR-10,ResNet pooled,resnet_pool,4,4,160,110,0.6984090909090909
+CIFAR-10,DINOv2,dinov2_observer,0,0,160,115,0.6964673913043479
+CIFAR-10,DINOv2,dinov2_observer,0,1,160,106,0.6846698113207547
+CIFAR-10,DINOv2,dinov2_observer,0,2,160,106,0.7140919811320755
+CIFAR-10,DINOv2,dinov2_observer,0,3,160,115,0.7203260869565218
+CIFAR-10,DINOv2,dinov2_observer,0,4,160,105,0.6510119047619047
+CIFAR-10,DINOv2,dinov2_observer,1,0,160,114,0.6884320175438596
+CIFAR-10,DINOv2,dinov2_observer,1,1,160,117,0.6951923076923077
+CIFAR-10,DINOv2,dinov2_observer,1,2,160,102,0.7215073529411765
+CIFAR-10,DINOv2,dinov2_observer,1,3,160,109,0.7057339449541284
+CIFAR-10,DINOv2,dinov2_observer,1,4,160,105,0.6849404761904762
+CIFAR-10,DINOv2,dinov2_observer,2,0,160,102,0.6990196078431372
+CIFAR-10,DINOv2,dinov2_observer,2,1,160,123,0.7056910569105691
+CIFAR-10,DINOv2,dinov2_observer,2,2,160,113,0.6996681415929203
+CIFAR-10,DINOv2,dinov2_observer,2,3,160,103,0.7020631067961165
+CIFAR-10,DINOv2,dinov2_observer,2,4,160,106,0.7002948113207547
+CIFAR-10,DINOv2,dinov2_observer,3,0,160,114,0.7223135964912281
+CIFAR-10,DINOv2,dinov2_observer,3,1,160,103,0.7085558252427184
+CIFAR-10,DINOv2,dinov2_observer,3,2,160,112,0.6943638392857143
+CIFAR-10,DINOv2,dinov2_observer,3,3,160,112,0.7132254464285714
+CIFAR-10,DINOv2,dinov2_observer,3,4,160,106,0.6761792452830189
+CIFAR-10,DINOv2,dinov2_observer,4,0,160,111,0.6815878378378378
+CIFAR-10,DINOv2,dinov2_observer,4,1,160,112,0.6712053571428571
+CIFAR-10,DINOv2,dinov2_observer,4,2,160,107,0.7003504672897196
+CIFAR-10,DINOv2,dinov2_observer,4,3,160,107,0.6832943925233644
+CIFAR-10,DINOv2,dinov2_observer,4,4,160,110,0.7202272727272727

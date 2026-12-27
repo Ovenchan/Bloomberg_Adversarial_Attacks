@@ -1,0 +1,387 @@
+{
+  "config": {
+    "seed": 42,
+    "experiment_seeds": [
+      42,
+      123,
+      2026
+    ],
+    "device": "auto",
+    "paths": {
+      "root": "data/raw",
+      "work_dir": "data/processed/imagenette_full",
+      "results_dir": "results/imagenette_full"
+    },
+    "dataset": {
+      "name": "imagenette",
+      "size": "full",
+      "resize_size": 232,
+      "image_size": 224,
+      "subset_per_class": null
+    },
+    "partitions_per_class": {
+      "train": 0.35,
+      "dev": 0.1,
+      "cal": 0.2,
+      "test": 0.35
+    },
+    "panels_per_class": {
+      "noise": 10,
+      "stability": 2
+    },
+    "sigma_selection_images": 50,
+    "model": {
+      "weights": "IMAGENET1K_V2",
+      "target_layer": "layer4.2"
+    },
+    "attack_batch_size": 20,
+    "attacks": {
+      "pgd": {
+        "epsilon": 0.03137254901960784,
+        "alpha": 0.00784313725490196,
+        "steps": 20,
+        "random_start": true
+      },
+      "apgd": {
+        "norm": "Linf",
+        "eps": 0.03137254901960784,
+        "steps": 20,
+        "n_restarts": 1,
+        "seed": 42,
+        "loss": "ce",
+        "eot_iter": 1,
+        "rho": 0.75,
+        "verbose": false
+      },
+      "cw": {
+        "c": 1.0,
+        "kappa": 0.0,
+        "steps": 100,
+        "lr": 0.01
+      },
+      "patch": {
+        "patch_size": 48,
+        "steps": 100,
+        "learning_rate": 0.05
+      },
+      "fgsm": {
+        "eps": 0.03137254901960784
+      }
+    },
+    "partition_attacks": {
+      "train": [
+        "pgd",
+        "apgd",
+        "cw",
+        "patch"
+      ],
+      "dev": [
+        "pgd",
+        "apgd",
+        "cw",
+        "patch"
+      ],
+      "test": [
+        "pgd",
+        "apgd",
+        "cw",
+        "patch",
+        "fgsm"
+      ]
+    },
+    "noise": {
+      "gauss2": {
+        "kind": "gaussian",
+        "scale": 0.00784313725490196
+      },
+      "gauss4": {
+        "kind": "gaussian",
+        "scale": 0.01568627450980392
+      },
+      "gauss8": {
+        "kind": "gaussian",
+        "scale": 0.03137254901960784
+      },
+      "unif8": {
+        "kind": "uniform",
+        "scale": 0.03137254901960784
+      }
+    },
+    "explainers": {
+      "segmentation": {
+        "kernel_size": 5,
+        "max_dist": 200,
+        "ratio": 0.2,
+        "seed": 42
+      },
+      "sigma_values": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "query_batch_size": 250,
+      "use_amp": true,
+      "segmentation_workers": 16,
+      "slice": {
+        "num_perturb": 500,
+        "n_iterations": 1000,
+        "max_steps": 10,
+        "tolerance": 3
+      },
+      "belief": {
+        "num_perturb": 500,
+        "slack": 1e-06
+      },
+      "grid_size": 14,
+      "checkpoint_every": 20
+    },
+    "detector": {
+      "C_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "max_iter": 5000
+    },
+    "evaluation": {
+      "fpr_targets": [
+        0.01,
+        0.05
+      ],
+      "bootstrap_replicates": 2000,
+      "max_matched_train": 1000
+    },
+    "stage2_folds": {
+      "cw": [
+        "pgd",
+        "apgd",
+        "patch"
+      ],
+      "patch": [
+        "pgd",
+        "apgd",
+        "cw"
+      ],
+      "apgd": [
+        "pgd",
+        "cw",
+        "patch"
+      ]
+    },
+    "budget": {
+      "max_hours": 10,
+      "allow_over_budget": true,
+      "seconds_per_explained_input": 5.6,
+      "corpus_seconds_per_source": 1.5,
+      "explained_per_source": {
+        "train": 4.3,
+        "dev": 4.5,
+        "cal": 1.0,
+        "test": 4.6
+      }
+    },
+    "quality": {
+      "repeats": 5,
+      "aopc_ranks": 5
+    }
+  },
+  "method": "dinov2_observer",
+  "attack_target": "ResNet-50",
+  "feature_source": "/content/Bloomberg_Adversarial_Attacks/results/dinov2_imagenette_full/features",
+  "feature_hashes": {
+    "train_clean.npz": "9a792596672d5a09e834c137454f9cbbbe04d7f96c6bdd45a91dcc4a1cd9749f",
+    "train_pgd.npz": "da86e8d15de2e0ff8f2a36cd6f5280a21403783c12938565043dd9e075085c5b",
+    "train_apgd.npz": "74351e71e49c4fea3096c58095f9cef801b36c35f961bf746f2762350fda93a6",
+    "train_cw.npz": "bd30ceee092b625d851b48f568b57df3df4193a8e36b99e37910faaa17fd1133",
+    "train_patch.npz": "e41883ffdb8d940bd638ceb54b1ea866f4ef4819aea28af6ccd4cd4621f3f809",
+    "dev_clean.npz": "d367f5089d6cf4da1d78dc80a6abea4fc5291d78e110241675da25a6da78fd9a",
+    "dev_pgd.npz": "a89ff3fc7f9d56ed69a08a08f2f8b3fdf76c04089d303842097b6c968c22ba27",
+    "dev_apgd.npz": "1ed9d06242825cf63d8d48c58f87701ed9dc869b43f03fa0f350bbe8197a5d55",
+    "dev_cw.npz": "47396629421ed443250bc4804b34ec0664673c265bb6f114d799ef5d7762dc37",
+    "dev_patch.npz": "2c6012b0fcaa564aa3414bbd5cfb5d1f95f97f48b4dd62723764880a9b474b78",
+    "cal_clean.npz": "ec0906007433eccd12af9264c4da08912f9f163725049b4b7e445b7ef62c8aee",
+    "test_clean.npz": "2e97198aff22057441d9f67e9dc73039f5be5e5a85303dcaedcfb5e75dec729e",
+    "test_pgd.npz": "afc646c48d055d2e1f8ea9db8097c49d37b456c6b45fa798457c06930391552c",
+    "test_apgd.npz": "b40266ef4f6118dee5214d144d9b710585350dc7800aa61e61eee3cf05c1fc1a",
+    "test_cw.npz": "11309b977dd9b3843d694d7f467310e94d04b29acfd9b8feb2c302f076e99817",
+    "test_patch.npz": "2d2b5011aac2cf50d00d1577dc15aa4f47aeab255f9d2d837133180af8c0c040",
+    "test_fgsm.npz": "fbd6f2d648e19dfe2d2ac0c9f94d6378157e4a7585ef00dcfc94e2f448acb365",
+    "test_gauss2.npz": "1517ea311ecbf4ae207d7205023fc0cbe0ef7ff0540839b487cc63279dff66cb",
+    "test_gauss4.npz": "f250a3e8c671305328368c21b03a0489ccf46e4da4b16cebc7e349d24f2aafc3",
+    "test_gauss8.npz": "6a3c1886f80ff1b27cfe1595994b7284d9d7d581b3c689248e3f1d5771dda679",
+    "test_unif8.npz": "1a5477b7745989b694786cd3b82fe87f54a15a1c530df7ac36d127b475fb0ab7"
+  },
+  "corpus_files": {
+    "manifest.csv": "f8d77eace8713c2d4bfcf15a54b45126f09d9381aa05bd9f9ee085ce14b175e9",
+    "variants.csv": "9fbd05d28af0981c0667b9d4213e4cc8db9ecd42e94f2bdf7c939e6a50887dd3",
+    "corpus.json": "69c09b2bea0b0a9b708f95ad05c24f3836f4d4f21c6bc800cf0c6218c2dba116"
+  },
+  "original_feature_provenance": {
+    "method": "dinov2_observer",
+    "feature_dimension": 384,
+    "weights": "IMAGENET1K_V2",
+    "attack_target": "ResNet-50",
+    "success_mask_source": "saved ResNet predictions",
+    "prediction_policy": "record",
+    "original_versions": {
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "torchattacks": "3.5.1",
+      "scikit-learn": "1.6.1",
+      "scikit-image": "0.25.2",
+      "numpy": "2.1.3",
+      "scipy": "1.16.3"
+    },
+    "corpus_files": {
+      "manifest.csv": "f8d77eace8713c2d4bfcf15a54b45126f09d9381aa05bd9f9ee085ce14b175e9",
+      "variants.csv": "9fbd05d28af0981c0667b9d4213e4cc8db9ecd42e94f2bdf7c939e6a50887dd3",
+      "corpus.json": "69c09b2bea0b0a9b708f95ad05c24f3836f4d4f21c6bc800cf0c6218c2dba116"
+    },
+    "device": "cuda",
+    "torch": "2.11.0+cu128",
+    "normalization": "ImageNet normalization once per encoder on unchanged raw pixels",
+    "blocks": {
+      "cal_clean": {
+        "tensor_sha256": "ca4c63ac9231afb56476fb1e862e26ade7c0320c77a93ca47bc94a9a9d610fe5",
+        "rows": 780,
+        "feature_seconds": 1.4879957709999871,
+        "seconds_per_image": 0.0019076868858974195
+      },
+      "dev_apgd": {
+        "tensor_sha256": "05ecc5cf1cfd541b6dfb60a55d66606e26f516544239e5ed21b228d14d64c0e4",
+        "rows": 386,
+        "feature_seconds": 0.6374142050003684,
+        "seconds_per_image": 0.0016513321373066538
+      },
+      "dev_clean": {
+        "tensor_sha256": "a442c3a8af0b1dee8577beca63b37f92689399b39d7c1ee375adf47fe26e7037",
+        "rows": 386,
+        "feature_seconds": 0.6145407930007423,
+        "seconds_per_image": 0.0015920745932661716
+      },
+      "dev_cw": {
+        "tensor_sha256": "0b5432ff6bbcc7c6f42a8edeb83e39fa20da14d46f27304156fed7060233cc89",
+        "rows": 386,
+        "feature_seconds": 0.6290900160006458,
+        "seconds_per_image": 0.0016297668808306887
+      },
+      "dev_patch": {
+        "tensor_sha256": "8742733ec509b58460339c79cdfef4ddc9c9447a3803e65e53961fc4eea54cf0",
+        "rows": 386,
+        "feature_seconds": 0.6336270749998221,
+        "seconds_per_image": 0.0016415209196886582
+      },
+      "dev_pgd": {
+        "tensor_sha256": "901626462cf2c23686184b5b9ba16cddfd9c96e47e3f49fbc6b027f96876369e",
+        "rows": 386,
+        "feature_seconds": 0.6401117029995476,
+        "seconds_per_image": 0.0016583204740920922
+      },
+      "test_apgd": {
+        "tensor_sha256": "b0f381d061719b59623e8241f3f52c8d84fc07f5e15e56294b0bd9c6bbae700f",
+        "rows": 1390,
+        "feature_seconds": 2.262357411000721,
+        "seconds_per_image": 0.001627595259712749
+      },
+      "test_clean": {
+        "tensor_sha256": "2b583eb11713fbcf2aa3127fa84e50f877df2a25fa929727bc2dd7737ce833ee",
+        "rows": 1390,
+        "feature_seconds": 2.165412807998564,
+        "seconds_per_image": 0.0015578509410061612
+      },
+      "test_cw": {
+        "tensor_sha256": "e1acb395b50f214955e27d495df270b9ec665711cfde312ee52857077c7d6ff6",
+        "rows": 1390,
+        "feature_seconds": 2.2885102329969413,
+        "seconds_per_image": 0.0016464102395661448
+      },
+      "test_fgsm": {
+        "tensor_sha256": "0d3527c750412d1c14a764682d46f7c3e10db883e0e3d90353e5cb10626c13ae",
+        "rows": 1390,
+        "feature_seconds": 2.283319356000902,
+        "seconds_per_image": 0.0016426757956841023
+      },
+      "test_gauss2": {
+        "tensor_sha256": "e1bf1b5f9efb8a4c25bc1906108effed557cd52cc2cd246ff8a10374934d5cf2",
+        "rows": 100,
+        "feature_seconds": 0.16116900599990913,
+        "seconds_per_image": 0.0016116900599990912
+      },
+      "test_gauss4": {
+        "tensor_sha256": "cfaf56690ed0a1a168ec2200e4ad6ad92f4ced7012e958356d787cbd8665ed47",
+        "rows": 100,
+        "feature_seconds": 0.1630537089995414,
+        "seconds_per_image": 0.0016305370899954142
+      },
+      "test_gauss8": {
+        "tensor_sha256": "2237beca9f004674269ebebcdb33fac37e0742814a27af4a30837247ba053459",
+        "rows": 100,
+        "feature_seconds": 0.16249611400053254,
+        "seconds_per_image": 0.0016249611400053253
+      },
+      "test_patch": {
+        "tensor_sha256": "7c67abebd943bf7612e61dfbbc82f1aa1f41942610d5e0e4de84b9371bc61ed5",
+        "rows": 1390,
+        "feature_seconds": 2.2815373360017475,
+        "seconds_per_image": 0.001641393766907732
+      },
+      "test_pgd": {
+        "tensor_sha256": "b6794aec1c09dd9e6b35b1c42c1a41af7325669786c30801a13ab3810d6f4165",
+        "rows": 1390,
+        "feature_seconds": 2.2932090149984106,
+        "seconds_per_image": 0.0016497906582722379
+      },
+      "test_unif8": {
+        "tensor_sha256": "bbf21b0c3a1938d88a23c881dba2b1bf1eb9a3de1c56a893286258af81bd2d59",
+        "rows": 100,
+        "feature_seconds": 0.16017932800059498,
+        "seconds_per_image": 0.0016017932800059499
+      },
+      "train_apgd": {
+        "tensor_sha256": "cb8ff0a515b59d4a60981d06216f059517691f71b1ae7c50ed00247905d1b445",
+        "rows": 1369,
+        "feature_seconds": 2.2585822900000494,
+        "seconds_per_image": 0.0016498044485025926
+      },
+      "train_clean": {
+        "tensor_sha256": "cec7928b2464ab367edc486ae2d1814454befc49db7ff91ab14ada9085a0f801",
+        "rows": 1369,
+        "feature_seconds": 2.141911209997488,
+        "seconds_per_image": 0.0015645808692457913
+      },
+      "train_cw": {
+        "tensor_sha256": "ebb3409cbd100b29ae3403b97b7bc72faf43e67378163d7062aff35205b2b52d",
+        "rows": 1369,
+        "feature_seconds": 2.265786720999131,
+        "seconds_per_image": 0.0016550669985384448
+      },
+      "train_patch": {
+        "tensor_sha256": "44ea2ffa1c94417ce841df3b36a860c1186893d76d1ef81f32823d95fc702686",
+        "rows": 1369,
+        "feature_seconds": 2.2562462279979627,
+        "seconds_per_image": 0.0016480980482088843
+      },
+      "train_pgd": {
+        "tensor_sha256": "750d3a98b68f2f1f547f8e1ddc174e1f7633d0fcbe0294ca3bb0e59931218701",
+        "rows": 1369,
+        "feature_seconds": 2.2652698249989953,
+        "seconds_per_image": 0.001654689426588017
+      }
+    },
+    "observer": {
+      "model": "dinov2_vits14",
+      "weights_sha256": "3ecd7d7f40ca78a799ca36ef8e09892a961759a972f62485590e9fe167f1aef8",
+      "feature": "CLS embedding",
+      "classification_head": null
+    },
+    "prediction_mismatch_count": 6
+  },
+  "mask_policy": "Original corpus eligibility and successful-attack masks, unchanged",
+  "bootstrap_scope": "Mixture minus matched PGD-only, primary seed only; calibration resampled",
+  "reference": "experiments/slice_belief_analysis.py::SliceBeliefAnalysis.stage2",
+  "reference_code_sha256": "ebc4461a7ad68f75c3eaa2240f8493daf0fe0e9a28c90ac1da0ee800401c8b42"
+}

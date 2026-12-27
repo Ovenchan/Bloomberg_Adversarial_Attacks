@@ -1,0 +1,118 @@
+=== imagenette_full on cuda  (Sun Dec 27 11:24:47 AM UTC 2026) ===
+[11:24:50] === stage manifest ===
+[11:24:51] budget: ~15198 explained inputs, projected 25.6 h (limit 10 h)
+[11:24:51] manifest: {'train': 1369, 'dev': 386, 'cal': 780, 'test': 1390}
+[11:24:54] === stage corpus ===
+[11:25:44] train: clean accuracy 0.9123 (1249/1369)
+[11:27:39] train/pgd: generated in 115s
+[11:27:46] train/pgd: ASR 1248/1249 = 0.9992
+[11:30:40] train/apgd: generated in 173s
+[11:30:46] train/apgd: ASR 1249/1249 = 1.0000
+[11:33:49] train/cw: generated in 183s
+[11:33:55] train/cw: ASR 1246/1249 = 0.9976
+[11:40:32] train/patch: generated in 396s
+[11:40:38] train/patch: ASR 770/1249 = 0.6165
+[11:41:00] dev: clean accuracy 0.9145 (353/386)
+[11:41:41] dev/pgd: generated in 41s
+[11:41:43] dev/pgd: ASR 352/353 = 0.9972
+[11:42:24] dev/apgd: generated in 41s
+[11:42:26] dev/apgd: ASR 353/353 = 1.0000
+[11:43:14] dev/cw: generated in 48s
+[11:43:16] dev/cw: ASR 353/353 = 1.0000
+[11:45:07] dev/patch: generated in 111s
+[11:45:09] dev/patch: ASR 225/353 = 0.6374
+[11:45:35] cal: clean accuracy 0.9179 (716/780)
+[11:46:06] test: clean accuracy 0.9259 (1287/1390)
+[11:47:44] test/pgd: generated in 99s
+[11:47:51] test/pgd: ASR 1282/1287 = 0.9961
+[11:49:14] test/apgd: generated in 83s
+[11:49:20] test/apgd: ASR 1286/1287 = 0.9992
+[11:52:30] test/cw: generated in 190s
+[11:52:37] test/cw: ASR 1286/1287 = 0.9992
+[11:59:18] test/patch: generated in 401s
+[11:59:24] test/patch: ASR 823/1287 = 0.6395
+[11:59:30] test/fgsm: generated in 5s
+[11:59:36] test/fgsm: ASR 428/1287 = 0.3326
+[11:59:37] test/gauss2: prediction changed on 0.030
+[11:59:37] test/gauss4: prediction changed on 0.020
+[11:59:38] test/gauss8: prediction changed on 0.050
+[11:59:39] test/unif8: prediction changed on 0.070
+cal_clean: 780 x 2048 resnet_pool features
+dev_apgd: 386 x 2048 resnet_pool features
+dev_clean: 386 x 2048 resnet_pool features
+dev_cw: 386 x 2048 resnet_pool features
+dev_patch: 386 x 2048 resnet_pool features
+dev_pgd: 386 x 2048 resnet_pool features
+test_apgd: 1390 x 2048 resnet_pool features
+test_clean: 1390 x 2048 resnet_pool features
+test_cw: 1390 x 2048 resnet_pool features
+test_fgsm: 1390 x 2048 resnet_pool features
+test_gauss2: 100 x 2048 resnet_pool features
+test_gauss4: 100 x 2048 resnet_pool features
+test_gauss8: 100 x 2048 resnet_pool features
+test_patch: 1390 x 2048 resnet_pool features
+test_pgd: 1390 x 2048 resnet_pool features
+test_unif8: 100 x 2048 resnet_pool features
+train_apgd: 1369 x 2048 resnet_pool features
+train_clean: 1369 x 2048 resnet_pool features
+train_cw: 1369 x 2048 resnet_pool features
+train_patch: 1369 x 2048 resnet_pool features
+train_pgd: 1369 x 2048 resnet_pool features
+WARNING: 6 local predictions differ; original corpus masks retained. See features/prediction_mismatches.csv. This is not an exact prediction reproduction.
+Holdout=cw, seed=42, matched train N=770, dev N=225
+Holdout=cw, seed=123, matched train N=770, dev N=225
+Holdout=cw, seed=2026, matched train N=770, dev N=225
+Holdout=patch, seed=42, matched train N=1000, dev N=352
+Holdout=patch, seed=123, matched train N=1000, dev N=352
+Holdout=patch, seed=2026, matched train N=1000, dev N=352
+Holdout=apgd, seed=42, matched train N=769, dev N=225
+Holdout=apgd, seed=123, matched train N=769, dev N=225
+Holdout=apgd, seed=2026, matched train N=769, dev N=225
+Stage 2 completed: results/resnet_imagenette_full
+Saved resnet representation baseline to results/resnet_imagenette_full
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+Loading dinov2_vits14 on cuda...
+Downloading: "https://github.com/facebookresearch/dinov2/zipball/main" to /root/.cache/torch/hub/main.zip
+Downloading: "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth" to /root/.cache/torch/hub/checkpoints/dinov2_vits14_pretrain.pth
+  0%|          | 0.00/84.2M [00:00<?, ?B/s] 16%|█▌        | 13.2M/84.2M [00:00<00:00, 138MB/s] 59%|█████▉    | 50.0M/84.2M [00:00<00:00, 283MB/s]100%|██████████| 84.2M/84.2M [00:00<00:00, 299MB/s]
+cal_clean: 780 x 384 dinov2_observer features
+dev_apgd: 386 x 384 dinov2_observer features
+dev_clean: 386 x 384 dinov2_observer features
+dev_cw: 386 x 384 dinov2_observer features
+dev_patch: 386 x 384 dinov2_observer features
+dev_pgd: 386 x 384 dinov2_observer features
+test_apgd: 1390 x 384 dinov2_observer features
+test_clean: 1390 x 384 dinov2_observer features
+test_cw: 1390 x 384 dinov2_observer features
+test_fgsm: 1390 x 384 dinov2_observer features
+test_gauss2: 100 x 384 dinov2_observer features
+test_gauss4: 100 x 384 dinov2_observer features
+test_gauss8: 100 x 384 dinov2_observer features
+test_patch: 1390 x 384 dinov2_observer features
+test_pgd: 1390 x 384 dinov2_observer features
+test_unif8: 100 x 384 dinov2_observer features
+train_apgd: 1369 x 384 dinov2_observer features
+train_clean: 1369 x 384 dinov2_observer features
+train_cw: 1369 x 384 dinov2_observer features
+train_patch: 1369 x 384 dinov2_observer features
+train_pgd: 1369 x 384 dinov2_observer features
+WARNING: 6 local predictions differ; original corpus masks retained. See features/prediction_mismatches.csv. This is not an exact prediction reproduction.
+Holdout=cw, seed=42, matched train N=770, dev N=225
+Holdout=cw, seed=123, matched train N=770, dev N=225
+Holdout=cw, seed=2026, matched train N=770, dev N=225
+Holdout=patch, seed=42, matched train N=1000, dev N=352
+Holdout=patch, seed=123, matched train N=1000, dev N=352
+Holdout=patch, seed=2026, matched train N=1000, dev N=352
+Holdout=apgd, seed=42, matched train N=769, dev N=225
+Holdout=apgd, seed=123, matched train N=769, dev N=225
+Holdout=apgd, seed=2026, matched train N=769, dev N=225
+Stage 2 completed: results/dinov2_imagenette_full
+Saved dinov2 representation baseline to results/dinov2_imagenette_full
+Saved resnet representation baseline to results/resnet_imagenette_full_cw_train
+Saved dinov2 representation baseline to results/dinov2_imagenette_full_cw_train
+=== imagenette_full done (Sun Dec 27 12:06:25 PM UTC 2026) ===

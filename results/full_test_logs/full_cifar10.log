@@ -1,0 +1,116 @@
+=== cifar10_native32_full on cuda  (Sun Dec 27 12:15:25 PM UTC 2026) ===
+[12:15:28] === stage manifest ===
+[12:15:29] budget: ~38050 explained inputs, projected 63.7 h (limit 10 h)
+[12:15:29] manifest: {'train': 3500, 'dev': 1000, 'cal': 2000, 'test': 3500}
+[12:15:33] === stage corpus ===
+[12:16:10] train: clean accuracy 0.9063 (3172/3500)
+[12:19:55] train/pgd: generated in 225s
+[12:20:10] train/pgd: ASR 3172/3172 = 1.0000
+[12:25:31] train/apgd: generated in 320s
+[12:25:47] train/apgd: ASR 3169/3172 = 0.9991
+[12:29:56] train/cw: generated in 249s
+[12:30:11] train/cw: ASR 2314/3172 = 0.7295
+[12:47:23] train/patch: generated in 1032s
+[12:47:38] train/patch: ASR 2958/3172 = 0.9325
+[12:47:43] dev: clean accuracy 0.9340 (934/1000)
+[12:48:42] dev/pgd: generated in 59s
+[12:48:46] dev/pgd: ASR 934/934 = 1.0000
+[12:49:46] dev/apgd: generated in 60s
+[12:49:50] dev/apgd: ASR 934/934 = 1.0000
+[12:50:59] dev/cw: generated in 69s
+[12:51:03] dev/cw: ASR 698/934 = 0.7473
+[12:55:56] dev/patch: generated in 293s
+[12:56:00] dev/patch: ASR 850/934 = 0.9101
+[12:56:10] cal: clean accuracy 0.9020 (1804/2000)
+[12:56:29] test: clean accuracy 0.9226 (3229/3500)
+[12:59:59] test/pgd: generated in 209s
+[13:00:14] test/pgd: ASR 3229/3229 = 1.0000
+[13:03:45] test/apgd: generated in 211s
+[13:04:00] test/apgd: ASR 3229/3229 = 1.0000
+[13:08:06] test/cw: generated in 246s
+[13:08:21] test/cw: ASR 2357/3229 = 0.7299
+[13:25:32] test/patch: generated in 1031s
+[13:25:46] test/patch: ASR 2989/3229 = 0.9257
+[13:26:05] test/fgsm: generated in 19s
+[13:26:20] test/fgsm: ASR 2342/3229 = 0.7253
+[13:26:20] test/gauss2: prediction changed on 0.040
+[13:26:21] test/gauss4: prediction changed on 0.030
+[13:26:21] test/gauss8: prediction changed on 0.160
+[13:26:22] test/unif8: prediction changed on 0.100
+cal_clean: 2000 x 2048 resnet_pool features
+dev_apgd: 1000 x 2048 resnet_pool features
+dev_clean: 1000 x 2048 resnet_pool features
+dev_cw: 1000 x 2048 resnet_pool features
+dev_patch: 1000 x 2048 resnet_pool features
+dev_pgd: 1000 x 2048 resnet_pool features
+test_apgd: 3500 x 2048 resnet_pool features
+test_clean: 3500 x 2048 resnet_pool features
+test_cw: 3500 x 2048 resnet_pool features
+test_fgsm: 3500 x 2048 resnet_pool features
+test_gauss2: 100 x 2048 resnet_pool features
+test_gauss4: 100 x 2048 resnet_pool features
+test_gauss8: 100 x 2048 resnet_pool features
+test_patch: 3500 x 2048 resnet_pool features
+test_pgd: 3500 x 2048 resnet_pool features
+test_unif8: 100 x 2048 resnet_pool features
+train_apgd: 3500 x 2048 resnet_pool features
+train_clean: 3500 x 2048 resnet_pool features
+train_cw: 3500 x 2048 resnet_pool features
+train_patch: 3500 x 2048 resnet_pool features
+train_pgd: 3500 x 2048 resnet_pool features
+WARNING: 47 local predictions differ; original corpus masks retained. See features/prediction_mismatches.csv. This is not an exact prediction reproduction.
+Holdout=cw, seed=42, matched train N=1000, dev N=850
+Holdout=cw, seed=123, matched train N=1000, dev N=850
+Holdout=cw, seed=2026, matched train N=1000, dev N=850
+Holdout=patch, seed=42, matched train N=1000, dev N=698
+Holdout=patch, seed=123, matched train N=1000, dev N=698
+Holdout=patch, seed=2026, matched train N=1000, dev N=698
+Holdout=apgd, seed=42, matched train N=1000, dev N=630
+Holdout=apgd, seed=123, matched train N=1000, dev N=630
+Holdout=apgd, seed=2026, matched train N=1000, dev N=630
+Stage 2 completed: results/resnet_cifar10_native32_full
+Saved resnet representation baseline to results/resnet_cifar10_native32_full
+Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+Loading dinov2_vits14 on cuda...
+cal_clean: 2000 x 384 dinov2_observer features
+dev_apgd: 1000 x 384 dinov2_observer features
+dev_clean: 1000 x 384 dinov2_observer features
+dev_cw: 1000 x 384 dinov2_observer features
+dev_patch: 1000 x 384 dinov2_observer features
+dev_pgd: 1000 x 384 dinov2_observer features
+test_apgd: 3500 x 384 dinov2_observer features
+test_clean: 3500 x 384 dinov2_observer features
+test_cw: 3500 x 384 dinov2_observer features
+test_fgsm: 3500 x 384 dinov2_observer features
+test_gauss2: 100 x 384 dinov2_observer features
+test_gauss4: 100 x 384 dinov2_observer features
+test_gauss8: 100 x 384 dinov2_observer features
+test_patch: 3500 x 384 dinov2_observer features
+test_pgd: 3500 x 384 dinov2_observer features
+test_unif8: 100 x 384 dinov2_observer features
+train_apgd: 3500 x 384 dinov2_observer features
+train_clean: 3500 x 384 dinov2_observer features
+train_cw: 3500 x 384 dinov2_observer features
+train_patch: 3500 x 384 dinov2_observer features
+train_pgd: 3500 x 384 dinov2_observer features
+WARNING: 47 local predictions differ; original corpus masks retained. See features/prediction_mismatches.csv. This is not an exact prediction reproduction.
+Holdout=cw, seed=42, matched train N=1000, dev N=850
+Holdout=cw, seed=123, matched train N=1000, dev N=850
+Holdout=cw, seed=2026, matched train N=1000, dev N=850
+Holdout=patch, seed=42, matched train N=1000, dev N=698
+Holdout=patch, seed=123, matched train N=1000, dev N=698
+Holdout=patch, seed=2026, matched train N=1000, dev N=698
+Holdout=apgd, seed=42, matched train N=1000, dev N=630
+Holdout=apgd, seed=123, matched train N=1000, dev N=630
+Holdout=apgd, seed=2026, matched train N=1000, dev N=630
+Stage 2 completed: results/dinov2_cifar10_native32_full
+Saved dinov2 representation baseline to results/dinov2_cifar10_native32_full
+Saved resnet representation baseline to results/resnet_cifar10_native32_full_cw_train
+Saved dinov2 representation baseline to results/dinov2_cifar10_native32_full_cw_train
+=== cifar10_native32_full done (Sun Dec 27 01:41:53 PM UTC 2026) ===

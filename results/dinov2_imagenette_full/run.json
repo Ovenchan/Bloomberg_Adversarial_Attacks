@@ -1,0 +1,11 @@
+{
+  "stage": "both",
+  "encoder": "dinov2",
+  "features": "/content/Bloomberg_Adversarial_Attacks/results/dinov2_imagenette_full/features",
+  "reused_features": false,
+  "corpus_files": {
+    "manifest.csv": "f8d77eace8713c2d4bfcf15a54b45126f09d9381aa05bd9f9ee085ce14b175e9",
+    "variants.csv": "9fbd05d28af0981c0667b9d4213e4cc8db9ecd42e94f2bdf7c939e6a50887dd3",
+    "corpus.json": "69c09b2bea0b0a9b708f95ad05c24f3836f4d4f21c6bc800cf0c6218c2dba116"
+  }
+}
